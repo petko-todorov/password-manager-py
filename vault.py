@@ -8,6 +8,7 @@ from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
 MAGIC = b"PMV1"
 
+
 def derive_key(password: str, salt: bytes) -> bytes:
     kdf = Scrypt(salt=salt, length=32, n=2 ** 17, r=8, p=1)
     return base64.urlsafe_b64encode(kdf.derive(password.encode()))
@@ -29,27 +30,6 @@ class Vault:
         self.entries = []
         self.save()
 
-    # def unlock(self, password: str):
-    #     data = json.loads(self.path.read_text())
-    #     salt = base64.b64decode(data["salt"])
-    #     fernet = Fernet(derive_key(password, salt))
-    #     try:
-    #         plain = fernet.decrypt(data["vault"].encode())
-    #     except InvalidToken:
-    #         return False
-    #     self.salt, self.fernet = salt, fernet
-    #     self.entries = json.loads(plain)
-    #     return True
-    #
-    # def save(self) -> None:
-    #     token = self.fernet.encrypt(json.dumps(self.entries).encode())
-    #     data = {
-    #         "salt": base64.b64encode(self.salt).decode(),
-    #         "vault": token.decode(),
-    #     }
-    #     tmp = self.path.with_suffix(".tmp")
-    #     tmp.write_text(json.dumps(data))
-    #     tmp.replace(self.path)
     def unlock(self, password: str) -> bool:
         raw = self.path.read_bytes()
         if raw[:4] != MAGIC:
