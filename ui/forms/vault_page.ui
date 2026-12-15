@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>vaultPage</class>
+ <widget class="QWidget" name="vaultPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#vaultPage { background-color: #15181e; }
+
+QFrame#card {
+    background: transparent;
+    border: none;
+}
+
+QLabel { background: transparent; color: #e8eaf0; font-family: &quot;Noto Sans&quot;, &quot;Open Sans&quot;; }
+QLabel#titleLabel { font-size: 24pt; font-weight: bold; }
+QLabel#countLabel, QLabel#autoLockLabel { color: #9aa0ad; }
+
+QLineEdit#searchEdit {
+    background-color: #1e222b;
+    border: 1px solid #2a2f3a;
+    border-radius: 8px;
+    padding: 0 12px;
+    min-height: 44px;
+    color: #e8eaf0;
+}
+QLineEdit#searchEdit:focus { border: 1px solid #7aa7ff; }
+
+QPushButton#addButton {
+    background-color: #7aa7ff;
+    border: none;
+    border-radius: 8px;
+    color: #10131a;
+    font-weight: bold;
+    padding: 0 20px;
+    min-height: 44px;
+	max-width: 100px;
+}
+QPushButton#addButton:hover { background-color: #92b8ff; }
+QPushButton#addButton:pressed { background-color: #6693e6; }
+
+QPushButton#lockButton, QPushButton#rowButton {
+    background-color: #272c37;
+    border: none;
+    border-radius: 8px;
+    color: #e8eaf0;
+    padding: 0 16px;
+    min-height: 44px;
+	max-width: 100px;
+}
+QPushButton#lockButton:hover, QPushButton#rowButton:hover { background-color: #303644; }
+QPushButton#rowButton { min-height: 40px; }
+
+QTableWidget#table {
+    background: transparent;
+    border: none;
+    color: #e8eaf0;
+    font-family: &quot;Noto Sans&quot;, &quot;Open Sans&quot;;
+    outline: none;
+}
+QTableWidget#table::item {
+    border-bottom: 1px solid #2a2f3a;
+    padding: 0 16px;
+}
+
+QHeaderView { background: transparent; }
+QHeaderView::section {
+    background: transparent;
+    color: #9aa0ad;
+    border: none;
+    border-bottom: 1px solid #2a2f3a;
+    padding: 12px 16px;
+    font-family: &quot;Noto Sans&quot;, &quot;Open Sans&quot;;
+}
+QTableCornerButton::section { background: transparent; border: none; }
+
+QWidget#actionsCell { background: transparent; border-bottom: 1px solid #2a2f3a; }</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <property name="leftMargin">
+    <number>5</number>
+   </property>
+   <property name="topMargin">
+    <number>5</number>
+   </property>
+   <property name="rightMargin">
+    <number>5</number>
+   </property>
+   <property name="bottomMargin">
+    <number>5</number>
+   </property>
+   <item row="0" column="0">
+    <widget class="QFrame" name="card">
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout">
+        <property name="sizeConstraint">
+         <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="titleLabel">
+          <property name="font">
+           <font>
+            <family>Noto Sans</family>
+            <pointsize>24</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>My passwords</string>
+          </property>
+          <property name="textFormat">
+           <enum>Qt::TextFormat::MarkdownText</enum>
+          </property>
+          <property name="scaledContents">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="addButton">
+          <property name="text">
+           <string>+ Add</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="lockButton">
+          <property name="text">
+           <string>Lock</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="searchEdit">
+        <property name="font">
+         <font>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
+        <property name="autoFillBackground">
+         <bool>false</bool>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">margin-bottom: 20px</string>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="placeholderText">
+         <string>Search</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="table">
+        <property name="accessibleName">
+         <string/>
+        </property>
+        <property name="horizontalScrollBarPolicy">
+         <enum>Qt::ScrollBarPolicy::ScrollBarAsNeeded</enum>
+        </property>
+        <property name="rowCount">
+         <number>0</number>
+        </property>
+        <property name="columnCount">
+         <number>4</number>
+        </property>
+        <attribute name="horizontalHeaderCascadingSectionResizes">
+         <bool>false</bool>
+        </attribute>
+        <attribute name="horizontalHeaderHighlightSections">
+         <bool>true</bool>
+        </attribute>
+        <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
+         <bool>false</bool>
+        </attribute>
+        <attribute name="horizontalHeaderStretchLastSection">
+         <bool>true</bool>
+        </attribute>
+        <attribute name="verticalHeaderVisible">
+         <bool>true</bool>
+        </attribute>
+        <attribute name="verticalHeaderHighlightSections">
+         <bool>true</bool>
+        </attribute>
+        <column/>
+        <column/>
+        <column/>
+        <column/>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
