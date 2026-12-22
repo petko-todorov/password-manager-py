@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'vault_pagenSAjTK.ui'
+## Form generated from reading UI file 'vault_pageDElixD.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.12.1
 ##
@@ -106,6 +106,7 @@ class Ui_vaultPage(object):
         self.card.setFrameShadow(QFrame.Shadow.Raised)
         self.verticalLayout = QVBoxLayout(self.card)
         self.verticalLayout.setObjectName(u"verticalLayout")
+        self.verticalLayout.setContentsMargins(30, -1, 30, -1)
         self.horizontalLayout = QHBoxLayout()
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.horizontalLayout.setSizeConstraint(QLayout.SizeConstraint.SetDefaultConstraint)
