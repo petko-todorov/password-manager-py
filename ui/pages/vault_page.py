@@ -33,10 +33,20 @@ class VaultPage(QWidget):
 
         header = table.horizontalHeader()
         header.setStretchLastSection(False)
-        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        header.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+
+        for col in range(4):
+            header.setSectionResizeMode(col, QHeaderView.ResizeMode.Stretch)
+
         header.setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
         header.setSectionResizeMode(3, QHeaderView.ResizeMode.Fixed)
+
+        header.model().setHeaderData(
+            3, Qt.Orientation.Horizontal,
+            Qt.AlignmentFlag.AlignCenter,
+            Qt.ItemDataRole.TextAlignmentRole
+        )
+
         table.setColumnWidth(2, 140)
         table.setColumnWidth(3, 250)
 
